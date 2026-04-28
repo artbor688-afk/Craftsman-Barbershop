@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Craftsman Barbershop | NYC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --gold: #d4af37; --dark: #111; --grey: #1a1a1a; --text: #fff; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Roboto', sans-serif; background-color: var(--grey); color: var(--text); scroll-behavior: smooth; }
+        h1, h2, .logo { font-family: 'Oswald', sans-serif; text-transform: uppercase; }
+
+        header { background: var(--dark); padding: 20px; position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid #333; }
+        nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+        .logo { font-size: 24px; color: var(--gold); text-decoration: none; }
+        .nav-links a { color: white; text-decoration: none; margin-left: 20px; font-weight: bold; }
+
+        .hero { 
+            height: 60vh; 
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1350&q=80') center/cover;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+        .hero h1 { font-size: 3.5rem; color: var(--gold); }
+        .btn { background: var(--gold); color: black; padding: 15px 30px; text-decoration: none; font-weight: bold; margin-top: 20px; }
+
+        .booking { padding: 60px 20px; max-width: 500px; margin: 0 auto; text-align: center; }
+        .booking-form { display: grid; gap: 10px; margin-top: 20px; }
+        input, select, button { padding: 12px; background: #222; border: 1px solid #444; color: white; }
+        button { background: var(--gold); color: black; font-weight: bold; cursor: pointer; border: none; }
+
+        .location { padding: 60px 20px; text-align: center; background: var(--dark); }
+        .map-container { 
+            width: 100%; max-width: 800px; height: 400px; margin: 20px auto; 
+            border: 2px solid var(--gold); position: relative;
+        }
+        
+        /* Стили для карты */
+        iframe { width: 100%; height: 100%; border: 0; }
+
+        footer { padding: 40px; text-align: center; background: #000; }
+        .socials a { color: white; font-size: 24px; margin: 0 10px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">CRAFTSMAN</a>
+            <div class="nav-links">
+                <a href="#booking">Book</a>
+                <a href="#location">Find Us</a>
+                <a href="tel:+12123342207"><i class="fas fa-phone"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>NYC CRAFTSMAN</h1>
+        <p>TRADITIONAL BARBERSHOP IN SOHO</p>
+        <a href="#booking" class="btn">BOOK APPOINTMENT</a>
+    </section>
+
+    <section id="booking" class="booking">
+        <h2>Online Registration</h2>
+        <form class="booking-form" id="regForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="tel" placeholder="Phone Number" required>
+            <select>
+                <option>Haircut - $45</option>
+                <option>Beard Trim - $30</option>
+            </select>
+            <button type="submit">CONFIRM BOOKING</button>
+        </form>
+    </section>
+
+    <section id="location" class="location">
+        <div class="location-info">
+            <h2>Location</h2>
+            <p>80 Thompson St, New York, NY 10012</p>
+        </div>
+        
+        <div class="map-container">
+            <iframe 
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-74.0055,40.7230,-74.0010,40.7265&layer=mapnik&marker=40.7247,-74.0033">
+            </iframe>
+        </div>
+        <small><a href="https://www.openstreetmap.org/?mlat=40.7247&mlon=-74.0033#map=18/40.7247/-74.0033" target="_blank" style="color: var(--gold);">View Larger Map</a></small>
+    </section>
+
+    <footer>
+        <div class="socials">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-threads"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+        </div>
+        <p>© 2026 Craftsman NYC</p>
+    </footer>
+
+    <script>
+        document.getElementById('regForm').onsubmit = function(e) {
+            e.preventDefault();
+            alert('Thank you! We will call you soon to confirm your appointment.');
+        };
+    </script>
+
+</body>
+</html>
